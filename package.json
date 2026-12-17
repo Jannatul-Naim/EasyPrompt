@@ -1,0 +1,50 @@
+{
+  "name": "easy-prompt",
+  "productName": "Easy Prompt",
+  "version": "1.0.0",
+  "description": "Turn rough ideas into powerful, ready-to-use AI prompts. Works with Ollama (local or cloud) and free AI APIs.",
+  "main": "main.js",
+  "author": "Easy Prompt",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.easyprompt.app",
+    "productName": "Easy Prompt",
+    "copyright": "Easy Prompt",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Easy Prompt"
+    },
+    "portable": {
+      "artifactName": "EasyPrompt-${version}-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  }
+}
